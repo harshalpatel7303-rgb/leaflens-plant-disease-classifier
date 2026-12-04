@@ -22,6 +22,7 @@ LeafLens is a Flask web application that classifies a leaf photograph as **Healt
 | `notebooks/plant_disease_training.ipynb` | Main Colab notebook: data, baseline, training, fine-tuning, evaluation, export |
 | `notebooks/notebook_parity.ipynb` | Colab notebook for the notebook-vs-app parity check |
 | `verify.py` | Parity, unseen-input and invalid-input checks against real photos |
+| `scripts/m3_evidence.py`, `evidence/milestone3_results.json` | Script and recorded results for the Milestone 3 parity, invalid-input and timing evidence |
 | `tests/` | Automated smoke tests (run on every push by GitHub Actions) |
 | `.devcontainer/` | Configuration to run the app in GitHub Codespaces |
 
@@ -89,7 +90,21 @@ If the app is not running, type `python app.py` in the Codespaces terminal.
 
 These tests check that the app starts, that a prediction returns three probabilities that sum to 1, that the result shows the honest-use statement, and that invalid input (a text file, a corrupt JPEG, no file) gets an error message instead of crashing. They use generated images, so they do **not** measure accuracy. GitHub Actions runs them on every push.
 
-### Milestone 3 evidence with real photographs
+### Recorded Milestone 3 results
+
+`evidence/milestone3_results.json` contains the results reported in the Milestone 3 document. They were produced by `scripts/m3_evidence.py` and show:
+
+- **Parity:** the notebook's own preprocessing and model code and the Flask app give identical probabilities (difference 0.000) on one held-out test image per class.
+- **Invalid input:** a text file, a corrupt JPEG and an empty request each return HTTP 400 with a message.
+- **CPU time:** a mean of 53.7 ms per prediction over 20 runs on an Apple M3 Pro, using 2 threads.
+
+To regenerate them (this needs the dataset's `Test/Test` folder, which is not in this repo):
+
+```bash
+.venv/bin/python scripts/m3_evidence.py . "/path/to/Test/Test" evidence/milestone3_results.json
+```
+
+### Milestone 3 evidence with your own photographs
 
 Put your own photos in an `inputs/` folder. Git ignores this folder, and dataset images must never be committed. Then run:
 

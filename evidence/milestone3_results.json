@@ -1,0 +1,104 @@
+{
+  "parity": [
+    {
+      "file": "8ddaa5a5caa5caa8.jpg",
+      "true_class": "Healthy",
+      "notebook": {
+        "Healthy": 0.9994596838951111,
+        "Powdery": 0.0002847564755938947,
+        "Rust": 0.00025562531664036214
+      },
+      "app": {
+        "Healthy": 0.9994596838951111,
+        "Powdery": 0.0002847564755938947,
+        "Rust": 0.00025562531664036214
+      },
+      "app_displayed": {
+        "Healthy": 0.9995,
+        "Powdery": 0.0003,
+        "Rust": 0.0003
+      },
+      "http": 200,
+      "max_abs_diff": 0.0,
+      "match_3dp": true
+    },
+    {
+      "file": "80bc7d353e163e85.jpg",
+      "true_class": "Powdery",
+      "notebook": {
+        "Healthy": 0.002673621755093336,
+        "Powdery": 0.9945825934410095,
+        "Rust": 0.002743753371760249
+      },
+      "app": {
+        "Healthy": 0.002673621755093336,
+        "Powdery": 0.9945825934410095,
+        "Rust": 0.002743753371760249
+      },
+      "app_displayed": {
+        "Healthy": 0.0027,
+        "Powdery": 0.9945999999999999,
+        "Rust": 0.0027
+      },
+      "http": 200,
+      "max_abs_diff": 0.0,
+      "match_3dp": true
+    },
+    {
+      "file": "82add70df6ab2854.jpg",
+      "true_class": "Rust",
+      "notebook": {
+        "Healthy": 5.5347441957565024e-05,
+        "Powdery": 6.118555756984279e-05,
+        "Rust": 0.9998834133148193
+      },
+      "app": {
+        "Healthy": 5.5347441957565024e-05,
+        "Powdery": 6.118555756984279e-05,
+        "Rust": 0.9998834133148193
+      },
+      "app_displayed": {
+        "Healthy": 0.0001,
+        "Powdery": 0.0001,
+        "Rust": 0.9998999999999999
+      },
+      "http": 200,
+      "max_abs_diff": 0.0,
+      "match_3dp": true
+    }
+  ],
+  "invalid": [
+    {
+      "input": "notes.txt",
+      "http": 400,
+      "message": "Invalid image. Upload a readable JPEG, PNG or WebP image below 20 megapixels."
+    },
+    {
+      "input": "broken.jpg",
+      "http": 400,
+      "message": "Invalid image. Upload a readable JPEG, PNG or WebP image below 20 megapixels."
+    },
+    {
+      "input": "no file selected",
+      "http": 400,
+      "message": "Please choose a leaf image."
+    }
+  ],
+  "timing": {
+    "image": "82add70df6ab2854.jpg",
+    "size": [
+      5184,
+      3456
+    ],
+    "runs": 20,
+    "warmup": 1,
+    "mean_ms": 53.702831149985286,
+    "median_ms": 52.75587500045731,
+    "min_ms": 51.70437499964464,
+    "max_ms": 63.4107080004469,
+    "cpu": "Apple M3 Pro",
+    "threads": 2,
+    "python": "3.13.9",
+    "torch": "2.10.0"
+  }
+}
