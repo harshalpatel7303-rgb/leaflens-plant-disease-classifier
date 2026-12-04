@@ -1,0 +1,562 @@
+
+/* =========================================
+   PLANT DISEASE CLASSIFICATION SYSTEM
+   Premium Green Dashboard Theme
+========================================= */
+
+:root {
+    --primary: #059669;
+    --primary-dark: #064e3b;
+    --primary-light: #34d399;
+    --text: #16352c;
+    --muted: #64748b;
+    --white: #ffffff;
+    --border: #d1e7dc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            #b9f5d4 0%,
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            #a7e8d1 0%,
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #edf9f1,
+            #f8fafc,
+            #dcfce7
+        );
+    background-attachment: fixed;
+}
+
+/* ================= HEADER ================= */
+
+header {
+    background: linear-gradient(
+        120deg,
+        #032d22,
+        #065f46,
+        #059669
+    );
+    color: white;
+    padding: 22px 0;
+    border-bottom: 3px solid #34d399;
+    box-shadow: 0 8px 30px #064e3b30;
+}
+
+.wrap {
+    max-width: 1200px;
+    margin: auto;
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+.brand {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.brand::before {
+    content: "🌿";
+    margin-right: 12px;
+}
+
+.brand span {
+    font-size: 13px;
+    font-weight: 400;
+    color: #bbf7d0;
+    margin-left: 10px;
+}
+
+/* ================= INTRODUCTION ================= */
+
+.intro {
+    padding: 52px 0 32px;
+    text-align: center;
+    animation: fadeIn 0.7s ease;
+}
+
+.eyebrow {
+    display: inline-block;
+    padding: 7px 18px;
+    background: #d1fae5;
+    border: 1px solid #a7f3d0;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #047857;
+}
+
+h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 850;
+    line-height: 1.15;
+    margin: 18px 0;
+    letter-spacing: -1.6px;
+    background: linear-gradient(
+        100deg,
+        #064e3b,
+        #059669,
+        #10b981
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.intro p {
+    color: #52685e;
+    max-width: 720px;
+    margin: 12px auto;
+    font-size: 16px;
+}
+
+/* ================= MAIN LAYOUT ================= */
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+    animation: slideUp 0.8s ease;
+}
+
+/* ================= CARDS ================= */
+
+.panel {
+    position: relative;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 24px;
+    padding: 30px;
+    overflow: hidden;
+    box-shadow:
+        0 15px 45px rgba(6, 78, 59, 0.10),
+        0 3px 8px rgba(0, 0, 0, 0.03);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(
+        90deg,
+        #047857,
+        #10b981,
+        #6ee7b7
+    );
+}
+
+.panel:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 55px #064e3b20;
+}
+
+h2 {
+    font-size: 23px;
+    font-weight: 750;
+    color: #064e3b;
+    margin: 0 0 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e5eee8;
+}
+
+h3 {
+    font-size: 40px;
+    color: #047857;
+    font-weight: 800;
+    margin: 12px 0;
+    letter-spacing: -1px;
+}
+
+/* ================= UPLOAD AREA ================= */
+
+.upload {
+    display: block;
+    position: relative;
+    text-align: center;
+    border: 2px dashed #6abf99;
+    border-radius: 18px;
+    background: linear-gradient(
+        145deg,
+        #f0fdf4,
+        #e8f8ef
+    );
+    padding: 32px 20px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.upload::before {
+    content: "📤";
+    display: block;
+    font-size: 48px;
+    margin-bottom: 14px;
+}
+
+.upload:hover {
+    border-color: #059669;
+    background: #dcfce7;
+    box-shadow: inset 0 0 25px #0596690a;
+}
+
+.upload input {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 20px auto 12px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.upload input::file-selector-button {
+    border: 0;
+    border-radius: 9px;
+    padding: 11px 16px;
+    background: #d1fae5;
+    color: #065f46;
+    font-weight: 700;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.upload input::file-selector-button:hover {
+    background: #a7f3d0;
+}
+
+.upload span,
+.muted {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 400;
+}
+
+/* ================= BUTTON ================= */
+
+button {
+    width: 100%;
+    position: relative;
+    background: linear-gradient(
+        110deg,
+        #047857,
+        #059669,
+        #10b981
+    );
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 750;
+    letter-spacing: 0.4px;
+    border: none;
+    border-radius: 13px;
+    padding: 17px;
+    margin-top: 22px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px #05966940;
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    background: linear-gradient(
+        110deg,
+        #065f46,
+        #047857
+    );
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px #05966950;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:focus-visible {
+    outline: 3px solid #6ee7b7;
+    outline-offset: 4px;
+}
+
+/* ================= IMAGE PREVIEW ================= */
+
+.preview {
+    display: block;
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    border: 1px solid #d1e7dc;
+    border-radius: 16px;
+    padding: 6px;
+    margin-top: 24px;
+    background: #f0fdf4;
+    box-shadow: 0 8px 20px #064e3b12;
+    animation: fadeIn 0.6s ease;
+}
+
+/* ================= PREDICTION RESULT ================= */
+
+.confidence {
+    display: block;
+    font-size: 36px;
+    font-weight: 850;
+    color: #059669;
+    padding: 15px 18px;
+    background: linear-gradient(
+        120deg,
+        #ecfdf5,
+        #d1fae5
+    );
+    border: 1px solid #a7f3d0;
+    border-radius: 14px;
+    margin: 0 0 26px;
+    text-align: center;
+}
+
+.confidence span {
+    font-size: 14px;
+    font-weight: 500;
+    color: #047857;
+}
+
+/* ================= PROBABILITY BARS ================= */
+
+.metric {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 650;
+    color: #334155;
+    margin: 10px 0 7px;
+}
+
+progress {
+    display: block;
+    width: 100%;
+    height: 13px;
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    border-radius: 20px;
+    margin-bottom: 17px;
+    overflow: hidden;
+    background: #e2eee7;
+}
+
+progress::-webkit-progress-bar {
+    background: #e2eee7;
+    border-radius: 20px;
+}
+
+progress::-webkit-progress-value {
+    background: linear-gradient(
+        90deg,
+        #047857,
+        #10b981,
+        #6ee7b7
+    );
+    border-radius: 20px;
+    animation: growBar 1.2s ease;
+}
+
+progress::-moz-progress-bar {
+    background: linear-gradient(
+        90deg,
+        #047857,
+        #10b981,
+        #6ee7b7
+    );
+    border-radius: 20px;
+}
+
+/* ================= EMPTY RESULT ================= */
+
+.empty {
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #64748b;
+    text-align: center;
+    background: linear-gradient(
+        145deg,
+        #f0fdf4,
+        #f8fafc
+    );
+    border: 1px solid #dcfce7;
+    border-radius: 18px;
+    padding: 30px;
+}
+
+.empty::before {
+    content: "🔬";
+    font-size: 58px;
+    margin-bottom: 18px;
+    opacity: 0.85;
+}
+
+/* ================= INFORMATION NOTE ================= */
+
+.note {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #476258;
+    background: #f0fdf4;
+    border-left: 4px solid #10b981;
+    border-radius: 8px;
+    padding: 14px 17px;
+    margin-top: 24px;
+}
+
+/* ================= ERROR MESSAGE ================= */
+
+.error {
+    font-size: 14px;
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #ef4444;
+    padding: 14px 17px;
+    border-radius: 10px;
+    margin: 15px 0;
+    animation: fadeIn 0.4s ease;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+    font-size: 13px;
+    color: #64748b;
+    text-align: center;
+    padding-top: 35px;
+    padding-bottom: 35px;
+    margin-top: 20px;
+}
+
+footer::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #86c9a7,
+        transparent
+    );
+    margin-bottom: 22px;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes growBar {
+    from {
+        transform: scaleX(0);
+        transform-origin: left;
+    }
+
+    to {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media (max-width: 740px) {
+
+    .layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .wrap {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .intro {
+        padding-top: 32px;
+    }
+
+    .panel {
+        padding: 22px;
+    }
+
+    .brand {
+        font-size: 23px;
+    }
+
+    .brand span {
+        display: block;
+        margin-left: 0;
+        margin-top: 5px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    h3 {
+        font-size: 32px;
+    }
+
+    .confidence {
+        font-size: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

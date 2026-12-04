@@ -1,0 +1,57 @@
+{
+  "environment": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "input_type": "synthetic RGB images; not real leaves",
+  "results": [
+    {
+      "input": "solid_green",
+      "label": "Powdery",
+      "confidence": 0.3440527319908142,
+      "probabilities": {
+        "Healthy": 0.3159562051296234,
+        "Powdery": 0.3440527319908142,
+        "Rust": 0.33999103307724
+      },
+      "time_ms": 40.457673999981125,
+      "reference": [
+        0.3159562051296234,
+        0.3440527319908142,
+        0.33999103307724
+      ],
+      "max_abs_error": 0.0
+    },
+    {
+      "input": "solid_yellow",
+      "label": "Powdery",
+      "confidence": 0.3392305374145508,
+      "probabilities": {
+        "Healthy": 0.32450392842292786,
+        "Powdery": 0.3392305374145508,
+        "Rust": 0.3362654745578766
+      },
+      "time_ms": 20.480959999986226,
+      "reference": [
+        0.32450392842292786,
+        0.3392305374145508,
+        0.3362654745578766
+      ],
+      "max_abs_error": 0.0
+    },
+    {
+      "input": "patterned",
+      "label": "Powdery",
+      "confidence": 0.3406539559364319,
+      "probabilities": {
+        "Healthy": 0.32858943939208984,
+        "Powdery": 0.3406539559364319,
+        "Rust": 0.33075660467147827
+      },
+      "time_ms": 22.03548700003921,
+      "reference": [
+        0.32858943939208984,
+        0.3406539559364319,
+        0.33075660467147827
+      ],
+      "max_abs_error": 0.0
+    }
+  ]
+}

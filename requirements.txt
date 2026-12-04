@@ -1,0 +1,6 @@
+# CPU-only PyTorch wheels (much smaller download; no GPU needed)
+--extra-index-url https://download.pytorch.org/whl/cpu
+Flask==3.1.2
+torch==2.10.0
+torchvision==0.25.0
+Pillow==12.3.0

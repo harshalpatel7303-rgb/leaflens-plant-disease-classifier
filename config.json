@@ -1,0 +1,35 @@
+{
+    "model_name": "mobilenet_v2",
+    "pretrained_source": "ImageNet",
+    "num_classes": 3,
+    "class_names": [
+        "Healthy",
+        "Powdery",
+        "Rust"
+    ],
+    "image_size": [
+        224,
+        224
+    ],
+    "input_format": "RGB",
+    "normalisation": {
+        "mean": [
+            0.485,
+            0.456,
+            0.406
+        ],
+        "std": [
+            0.229,
+            0.224,
+            0.225
+        ]
+    },
+    "preprocessing": [
+        "Convert image to RGB",
+        "Resize to 224x224",
+        "Convert to tensor",
+        "Normalise using ImageNet mean and standard deviation"
+    ],
+    "selected_experiment": "Fine-tuned MobileNetV2",
+    "seed": 42
+}
