@@ -5,6 +5,8 @@
 
 Deep Learning Applications (CMP020L016), Milestone 3: the application and its testing.
 
+**Report:** [Milestone 3 report (PDF)](report/AQB405_M3_report.pdf) · [Word version](report/AQB405_M3_report.docx)
+
 LeafLens is a Flask web application that classifies a leaf photograph as **Healthy**, **Powdery** or **Rust**. It uses a fine-tuned **MobileNetV2** (PyTorch) and shows the predicted class, its confidence and all three class probabilities. It runs on CPU and needs no internet once installed.
 
 > It is an educational tool, not a plant diagnosis.
@@ -25,6 +27,7 @@ LeafLens is a Flask web application that classifies a leaf photograph as **Healt
 | `scripts/m3_evidence.py`, `evidence/milestone3_results.json` | Script and recorded results for the Milestone 3 parity, invalid-input and timing evidence |
 | `tests/` | Automated smoke tests (run on every push by GitHub Actions) |
 | `.devcontainer/` | Configuration to run the app in GitHub Codespaces |
+| `report/` | Milestone 3 report (PDF and Word) |
 
 ## Design
 
