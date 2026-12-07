@@ -1,1 +1,164 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LeafLens | Plant disease classifier</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body><header><div class="wrap brand">LeafLens <span></span></div></header><main class="wrap"><section class="intro"><p class="eyebrow">PLANT HEALTH</p><h1>Plant disease classification</h1><p>Upload a leaf photograph to estimate whether it is Healthy, Powdery or Rust.</p></section><div class="layout"><section class="panel"><h2>Upload a leaf image</h2><form method="post" enctype="multipart/form-data"><label class="upload" for="image">Choose a photograph<input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" required><span>JPEG, PNG or WebP · up to 8 MB request</span></label><button type="submit">Analyse leaf</button></form>{% if error %}<p role="alert" class="error">{{ error }}</p>{% endif %}{% if preview %}<img class="preview" src="data:image/jpeg;base64,{{ preview }}" alt="Uploaded leaf photograph">{% endif %}</section><section class="panel" aria-live="polite"><h2>Classification result</h2>{% if result %}<p class="eyebrow">PREDICTED CLASS</p><h3>{{ result.label }}</h3><p class="confidence">{{ '%.2f'|format(result.confidence * 100) }}% <span>model confidence</span></p>{% for label, probability in result.probabilities.items() %}<div class="metric"><span>{{ label }}</span><strong>{{ '%.2f'|format(probability * 100) }}%</strong></div><progress max="1" value="{{ probability }}">{{ probability }}</progress>{% endfor %}<p class="muted">CPU inference: {{ '%.1f'|format(result.time_ms) }} ms</p>{% else %}<div class="empty">Your prediction and class probabilities will appear here after upload.</div>{% endif %}<p class="note">LeafLens is an educational tool that estimates whether a single leaf looks Healthy, Powdery or Rust. It is not a plant diagnosis and can be wrong on other plants, diseases or poor photos.</p></section></div></main><footer class="wrap"></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LeafLens | Plant disease classifier</title>
+  <meta name="theme-color" content="#f2eee4">
+  <link rel="preload" href="{{ url_for('static', filename='fonts/newsreader-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/hanken-grotesk-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="{% if result %}has-result{% elif error %}has-error{% endif %}">
+
+  <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+    <symbol id="leaf" viewBox="0 0 120 190">
+      <path class="leaf-blade" pathLength="1" d="M60 152C30 128 14 96 18 62C22 34 40 16 60 8C80 16 98 34 102 62C106 96 90 128 60 152Z"/>
+      <path class="leaf-vein" pathLength="1" d="M60 186V20M60 128L34 108M60 128L86 108M60 102L26 80M60 102L94 80M60 76L30 54M60 76L90 54M60 52L42 36M60 52L78 36"/>
+    </symbol>
+  </svg>
+
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="wordmark" href="#top" data-scroll>Leaf<em>Lens</em></a>
+      <nav aria-label="Sections">
+        <a href="#classify" data-scroll>Classify</a>
+        <a href="#classes" data-scroll>Classes</a>
+        <a href="#method" data-scroll>Method</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wrap bench" id="classify">
+      <div class="bench-intro">
+        <h1 class="title">Plant disease classification</h1>
+        <p class="lede">Upload a leaf photograph to estimate whether it is Healthy, Powdery or Rust.</p>
+
+        <form class="intake" method="post" enctype="multipart/form-data" data-intake>
+          <label class="mount" for="image" data-drop>
+            <span class="tape tape-a" aria-hidden="true"></span>
+            <span class="tape tape-b" aria-hidden="true"></span>
+            <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" required>
+            <span class="mount-empty">
+              <svg class="mount-leaf" aria-hidden="true"><use href="#leaf"/></svg>
+              <span class="mount-call">Choose a photograph</span>
+              <span class="mount-hint"><span class="drop-only">or drop one here · </span>JPEG, PNG or WebP · up to 8 MB request</span>
+            </span>
+            <span class="mount-chosen" hidden>
+              <img alt="" data-chosen-img>
+              <span class="mount-file" data-chosen-name></span>
+            </span>
+          </label>
+          <button type="submit" class="analyse" data-submit>
+            <span class="analyse-label">Analyse leaf</span>
+            <svg class="analyse-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+        {% if error %}<p role="alert" class="error"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3"/></svg><span>{{ error }}</span></p>{% endif %}
+      </div>
+
+      <section class="sheet" id="result" aria-live="polite" aria-labelledby="result-title">
+        <h2 id="result-title" class="visually-hidden">Classification result</h2>
+        {% if result %}
+          <div class="specimen">
+            {% if preview %}
+            <figure class="specimen-photo">
+              <span class="tape tape-a" aria-hidden="true"></span>
+              <span class="tape tape-b" aria-hidden="true"></span>
+              <img class="preview" src="data:image/jpeg;base64,{{ preview }}" alt="Uploaded leaf photograph">
+            </figure>
+            {% endif %}
+            <div class="label">
+              <dl class="label-head">
+                <div>
+                  <dt>Determination</dt>
+                  <dd class="determination tone-{{ result.label|lower }}">{{ result.label }}</dd>
+                </div>
+                <div class="label-conf">
+                  <dt>Confidence</dt>
+                  <dd class="confidence"><span class="num" data-count="{{ '%.2f'|format(result.confidence * 100) }}">{{ '%.2f'|format(result.confidence * 100) }}%</span> <span class="conf-word">model confidence</span></dd>
+                </div>
+              </dl>
+              <ul class="probs">
+                {% for label, probability in result.probabilities.items() %}
+                <li class="prob tone-{{ label|lower }}{% if label == result.label %} is-top{% endif %}" style="--p: {{ probability }}">
+                  <span class="prob-name">{{ label }}</span>
+                  <span class="prob-bar" aria-hidden="true"><span></span></span>
+                  <strong class="prob-val">{{ '%.2f'|format(probability * 100) }}%</strong>
+                </li>
+                {% endfor %}
+              </ul>
+              <p class="label-foot">CPU inference: {{ '%.1f'|format(result.time_ms) }} ms</p>
+            </div>
+          </div>
+        {% else %}
+          <div class="specimen specimen-blank">
+            <svg class="blank-leaf" aria-hidden="true"><use href="#leaf"/></svg>
+            <p class="empty">Your prediction and class probabilities will appear here after upload.</p>
+          </div>
+        {% endif %}
+        <p class="note">LeafLens is an educational tool that estimates whether a single leaf looks Healthy, Powdery or Rust. It is not a plant diagnosis and can be wrong on other plants, diseases or poor photos.</p>
+      </section>
+    </section>
+
+    <section class="wrap plates" id="classes" aria-labelledby="classes-title">
+      <h2 id="classes-title" class="section-title" data-reveal>Three things it can tell apart</h2>
+      <ol class="plate-list">
+        <li class="plate tone-healthy" data-reveal>
+          <svg class="plate-leaf" aria-hidden="true"><use href="#leaf"/></svg>
+          <div class="plate-text">
+            <h3>Healthy</h3>
+            <p>An even, unblemished leaf surface with no mildew coating and no rust pustules.</p>
+          </div>
+        </li>
+        <li class="plate tone-powdery" data-reveal>
+          <svg class="plate-leaf" viewBox="0 0 120 190" aria-hidden="true">
+            <use href="#leaf"/>
+            <g class="marks">
+              <ellipse cx="44" cy="70" rx="13" ry="9"/><ellipse cx="74" cy="92" rx="15" ry="10"/><ellipse cx="52" cy="118" rx="10" ry="7"/><ellipse cx="80" cy="54" rx="8" ry="6"/><ellipse cx="38" cy="98" rx="6" ry="5"/>
+            </g>
+          </svg>
+          <div class="plate-text">
+            <h3>Powdery</h3>
+            <p>A white to grey, dusty coating spread across the leaf, the sign of powdery mildew.</p>
+          </div>
+        </li>
+        <li class="plate tone-rust" data-reveal>
+          <svg class="plate-leaf" viewBox="0 0 120 190" aria-hidden="true">
+            <use href="#leaf"/>
+            <g class="marks">
+              <circle cx="42" cy="66" r="3.2"/><circle cx="49" cy="72" r="2.4"/><circle cx="38" cy="76" r="2"/><circle cx="78" cy="88" r="3.4"/><circle cx="85" cy="95" r="2.2"/><circle cx="72" cy="97" r="2.6"/><circle cx="50" cy="112" r="3"/><circle cx="57" cy="120" r="2"/><circle cx="80" cy="60" r="2.4"/><circle cx="34" cy="96" r="2.2"/><circle cx="68" cy="128" r="2.2"/>
+            </g>
+          </svg>
+          <div class="plate-text">
+            <h3>Rust</h3>
+            <p>Small orange to reddish-brown pustules scattered over the blade, the mark of rust fungi.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap method" id="method" aria-labelledby="method-title">
+      <h2 id="method-title" class="section-title" data-reveal>How a photograph is read</h2>
+      <dl class="spec" data-reveal>
+        <div><dt>Model</dt><dd>MobileNetV2, fine-tuned from ImageNet weights</dd></div>
+        <div><dt>Input</dt><dd>Converted to RGB and resized to 224 × 224</dd></div>
+        <div><dt>Normalisation</dt><dd>ImageNet mean and standard deviation</dd></div>
+        <div><dt>Output</dt><dd>One probability for each of the three classes, summing to 100%</dd></div>
+        <div><dt>Runs on</dt><dd>CPU, with no internet connection once installed</dd></div>
+        <div><dt>Accepts</dt><dd>JPEG, PNG or WebP, up to 8 MB and below 20 megapixels</dd></div>
+      </dl>
+      <p class="closing" data-reveal>One leaf, one photograph, one estimate. <em>Check anything that matters with a person who knows plants.</em></p>
+    </section>
+  </main>
+
+  <footer class="wrap site-foot">
+    <span class="wordmark small">Leaf<em>Lens</em></span>
+    <span>Educational plant disease classifier · Healthy, Powdery, Rust</span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
