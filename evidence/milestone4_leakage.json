@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "Train": 1322,
+    "Validation": 60,
+    "Test": 150
+  },
+  "threshold_bits": 4,
+  "pairs": {
+    "Train-Validation": {
+      "exact_duplicates": 0,
+      "near_duplicates": 0,
+      "near_examples": []
+    },
+    "Train-Test": {
+      "exact_duplicates": 0,
+      "near_duplicates": 0,
+      "near_examples": []
+    },
+    "Validation-Test": {
+      "exact_duplicates": 0,
+      "near_duplicates": 0,
+      "near_examples": []
+    }
+  }
+}

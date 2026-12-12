@@ -3,9 +3,16 @@
 [![CI](https://github.com/harshalpatel7303-rgb/leaflens-plant-disease-classifier/actions/workflows/ci.yml/badge.svg)](https://github.com/harshalpatel7303-rgb/leaflens-plant-disease-classifier/actions/workflows/ci.yml)
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/harshalpatel7303-rgb/leaflens-plant-disease-classifier)
 
-Deep Learning Applications (CMP020L016), Milestone 3: the application and its testing.
+Deep Learning Applications (CMP-L016-0), final portfolio (Milestone 4).
 
-**Report:** [Milestone 3 report (PDF)](report/AQB405_M3_report.pdf) · [Word version](report/AQB405_M3_report.docx)
+| | Link |
+|---|---|
+| Final report (IEEE, Milestone 4) | [PDF](report/Harshal_A00072757_M4_final_report.pdf) · [Word](report/Harshal_A00072757_M4_final_report.docx) |
+| Training notebook (Colab) | [ADD COLAB NOTEBOOK LINK] · copy in this repo: [`notebooks/plant_disease_training.ipynb`](notebooks/plant_disease_training.ipynb) |
+| Demonstration video | [ADD UNLISTED YOUTUBE VIDEO LINK] |
+| Milestone 3 report | [PDF](report/AQB405_M3_report.pdf) · [Word](report/AQB405_M3_report.docx) |
+
+**Headline result:** fine-tuned MobileNetV2 reaches **96.7% accuracy and macro-F1 0.967** on the dataset's official test split (150 images, 50 per class), against 73.3% for a colour-histogram + logistic-regression baseline and 33.3% for the majority class. Expected calibration error 0.023 (10 bins).
 
 LeafLens is a Flask web application that classifies a leaf photograph as **Healthy**, **Powdery** or **Rust**. It uses a fine-tuned **MobileNetV2** (PyTorch) and shows the predicted class, its confidence and all three class probabilities. It runs on CPU and needs no internet once installed.
 
@@ -20,14 +27,16 @@ LeafLens is a Flask web application that classifies a leaf photograph as **Healt
 | `best_model.pth` | Trained MobileNetV2 state dictionary exported from Colab |
 | `classes.json` | Class index → label mapping (`0` Healthy, `1` Powdery, `2` Rust) |
 | `config.json` | Image size, normalisation and preprocessing used in training |
-| `templates/index.html`, `static/style.css` | Browser interface |
+| `templates/index.html`, `static/` | Browser interface (CSS, a small progressive-enhancement script, self-hosted fonts) |
 | `notebooks/plant_disease_training.ipynb` | Main Colab notebook: data, baseline, training, fine-tuning, evaluation, export |
 | `notebooks/notebook_parity.ipynb` | Colab notebook for the notebook-vs-app parity check |
 | `verify.py` | Parity, unseen-input and invalid-input checks against real photos |
 | `scripts/m3_evidence.py`, `evidence/milestone3_results.json` | Script and recorded results for the Milestone 3 parity, invalid-input and timing evidence |
+| `scripts/m4_evaluation.py`, `evidence/milestone4_results.json` | CPU re-evaluation of the exported model (test and validation metrics, confusion matrix, calibration, errors) and the majority and colour-histogram baselines |
+| `scripts/m4_leakage_check.py`, `evidence/milestone4_leakage.json` | Exact (MD5) and near-duplicate (difference-hash) check across the Train/Validation/Test splits |
 | `tests/` | Automated smoke tests (run on every push by GitHub Actions) |
 | `.devcontainer/` | Configuration to run the app in GitHub Codespaces |
-| `report/` | Milestone 3 report (PDF and Word) |
+| `report/` | Final Milestone 4 report, the video script and the Milestone 3 report |
 
 ## Design
 
@@ -120,8 +129,23 @@ Put your own photos in an `inputs/` folder. Git ignores this folder, and dataset
 - **Invalid input:** `verify.py` also posts a text file, a corrupt JPEG and an empty request.
 - **CPU time:** reported in the app under each result and in `local_results.json`.
 
+### Milestone 4 evaluation
+
+These need scikit-learn and matplotlib as well (`pip install scikit-learn matplotlib`) and the extracted Kaggle archive, which contains `Train/Train`, `Validation/Validation` and `Test/Test`:
+
+```bash
+.venv/bin/python scripts/m4_evaluation.py --data "/path/to/archive" --out evidence/milestone4_results.json --figures figures
+.venv/bin/python scripts/m4_leakage_check.py --data "/path/to/archive" --out evidence/milestone4_leakage.json
+```
+
 ## Data, model and references
 
-- Dataset: Plant Disease Recognition Dataset (Healthy / Powdery / Rust). Kaggle, R. Rashik. It is **not** included in this repository.
-- Model: MobileNetV2 (Sandler et al., *MobileNetV2: Inverted Residuals and Linear Bottlenecks*, CVPR 2018). It was pretrained on ImageNet through Torchvision and fine-tuned in `notebooks/plant_disease_training.ipynb`.
-- Seed: 42 (set in the notebook and in `config.json`).
+- **Dataset:** R. Rahman, *Plant disease recognition dataset* (Healthy / Powdery / Rust), Kaggle, 2021: https://www.kaggle.com/datasets/rashikrahmanpritom/plant-disease-recognition-dataset. **Licence: CC0 1.0 (public domain).** The official Train/Validation/Test split was used unchanged (1,322 / 60 / 150 images). The dataset is **not** included in this repository.
+- **Model:** MobileNetV2 (Sandler et al., *MobileNetV2: Inverted Residuals and Linear Bottlenecks*, CVPR 2018), pretrained on ImageNet through Torchvision and fine-tuned in `notebooks/plant_disease_training.ipynb`.
+- **Seed:** 42 (set in the notebook, in `config.json` and in the evaluation scripts).
+
+## Attribution of reused code
+
+- The model definition and the ImageNet weights come from **Torchvision** (`torchvision.models.mobilenet_v2`, BSD-3-Clause). The training loop, evaluation and Flask code follow the standard patterns in the PyTorch and Flask documentation.
+- The interface fonts in `static/fonts/` (Newsreader and Hanken Grotesk, from Google Fonts) are under the SIL Open Font License and are self-hosted so that the app works offline.
+- An AI assistant (Claude, Anthropic) helped redesign the interface, write the Milestone 4 evaluation scripts and format the reports. The declaration is in Appendix A of the final report.

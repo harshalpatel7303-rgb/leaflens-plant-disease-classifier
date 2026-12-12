@@ -1,0 +1,322 @@
+{
+  "conditions": {
+    "device": "cpu",
+    "torch": "2.15.0",
+    "python": "3.13.9",
+    "machine": "arm64",
+    "seed": 42,
+    "image_size": [
+      224,
+      224
+    ],
+    "counts": {
+      "Train": {
+        "Healthy": 458,
+        "Powdery": 430,
+        "Rust": 434
+      },
+      "Validation": {
+        "Healthy": 20,
+        "Powdery": 20,
+        "Rust": 20
+      },
+      "Test": {
+        "Healthy": 50,
+        "Powdery": 50,
+        "Rust": 50
+      }
+    }
+  },
+  "mobilenetv2_validation": {
+    "accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "per_class": {
+      "Healthy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 20
+      },
+      "Powdery": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 20
+      },
+      "Rust": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 20
+      }
+    },
+    "confusion_matrix": [
+      [
+        20,
+        0,
+        0
+      ],
+      [
+        0,
+        20,
+        0
+      ],
+      [
+        0,
+        0,
+        20
+      ]
+    ],
+    "ece_10_bins": 0.00738938053448995,
+    "reliability": [
+      {
+        "bin": [
+          0.8,
+          0.9
+        ],
+        "count": 1,
+        "accuracy": 1.0,
+        "confidence": 0.8325835466384888
+      },
+      {
+        "bin": [
+          0.9,
+          1.0
+        ],
+        "count": 59,
+        "accuracy": 1.0,
+        "confidence": 0.9953229427337646
+      }
+    ],
+    "top2_accuracy": 1.0,
+    "mean_confidence_correct": 0.9926105737686157,
+    "mean_confidence_wrong": null,
+    "seconds_total": 5.448474832999636,
+    "errors": []
+  },
+  "mobilenetv2_test": {
+    "accuracy": 0.9666666666666667,
+    "macro_precision": 0.9682164433937483,
+    "macro_recall": 0.9666666666666667,
+    "macro_f1": 0.9666303532282914,
+    "per_class": {
+      "Healthy": {
+        "precision": 0.9259259259259259,
+        "recall": 1.0,
+        "f1": 0.9615384615384615,
+        "support": 50
+      },
+      "Powdery": {
+        "precision": 0.9787234042553191,
+        "recall": 0.92,
+        "f1": 0.9484536082474226,
+        "support": 50
+      },
+      "Rust": {
+        "precision": 1.0,
+        "recall": 0.98,
+        "f1": 0.98989898989899,
+        "support": 50
+      }
+    },
+    "confusion_matrix": [
+      [
+        50,
+        0,
+        0
+      ],
+      [
+        4,
+        46,
+        0
+      ],
+      [
+        0,
+        1,
+        49
+      ]
+    ],
+    "ece_10_bins": 0.022716520627339653,
+    "reliability": [
+      {
+        "bin": [
+          0.6,
+          0.7
+        ],
+        "count": 2,
+        "accuracy": 0.5,
+        "confidence": 0.6618324518203735
+      },
+      {
+        "bin": [
+          0.8,
+          0.9
+        ],
+        "count": 2,
+        "accuracy": 0.5,
+        "confidence": 0.8619763851165771
+      },
+      {
+        "bin": [
+          0.9,
+          1.0
+        ],
+        "count": 146,
+        "accuracy": 0.9794520547945206,
+        "confidence": 0.9956154823303223
+      }
+    ],
+    "top2_accuracy": 0.9933333333333333,
+    "mean_confidence_correct": 0.9931440949440002,
+    "mean_confidence_wrong": 0.8803163766860962,
+    "seconds_total": 13.600977250011056,
+    "errors": [
+      {
+        "file": "81e5fcf446a9270b.jpg",
+        "true": "Powdery",
+        "pred": "Healthy",
+        "probs": {
+          "Healthy": 0.9868,
+          "Powdery": 0.0063,
+          "Rust": 0.0068
+        }
+      },
+      {
+        "file": "82c3830f3bd2d1db.jpg",
+        "true": "Powdery",
+        "pred": "Healthy",
+        "probs": {
+          "Healthy": 0.8447,
+          "Powdery": 0.0779,
+          "Rust": 0.0774
+        }
+      },
+      {
+        "file": "87badaa43cc8ec92.jpg",
+        "true": "Powdery",
+        "pred": "Healthy",
+        "probs": {
+          "Healthy": 0.9163,
+          "Powdery": 0.0817,
+          "Rust": 0.002
+        }
+      },
+      {
+        "file": "9ff7d2a548203c4b.jpg",
+        "true": "Powdery",
+        "pred": "Healthy",
+        "probs": {
+          "Healthy": 0.9984,
+          "Powdery": 0.0011,
+          "Rust": 0.0005
+        }
+      },
+      {
+        "file": "89e926943ba5693b.jpg",
+        "true": "Rust",
+        "pred": "Powdery",
+        "probs": {
+          "Healthy": 0.0757,
+          "Powdery": 0.6554,
+          "Rust": 0.2689
+        }
+      }
+    ]
+  },
+  "majority_baseline": {
+    "class": "Healthy",
+    "validation_accuracy": 0.3333333333333333,
+    "test_accuracy": 0.3333333333333333
+  },
+  "histogram_lr_baseline": {
+    "features": "HSV histogram, 16 bins per channel, 224x224",
+    "validation": {
+      "accuracy": 0.75,
+      "macro_precision": 0.7656209150326797,
+      "macro_recall": 0.75,
+      "macro_f1": 0.7524471840261313,
+      "per_class": {
+        "Healthy": {
+          "precision": 0.64,
+          "recall": 0.8,
+          "f1": 0.7111111111111111,
+          "support": 20
+        },
+        "Powdery": {
+          "precision": 0.8333333333333334,
+          "recall": 0.75,
+          "f1": 0.7894736842105262,
+          "support": 20
+        },
+        "Rust": {
+          "precision": 0.8235294117647058,
+          "recall": 0.7,
+          "f1": 0.7567567567567567,
+          "support": 20
+        }
+      },
+      "confusion_matrix": [
+        [
+          16,
+          2,
+          2
+        ],
+        [
+          4,
+          15,
+          1
+        ],
+        [
+          5,
+          1,
+          14
+        ]
+      ]
+    },
+    "test": {
+      "accuracy": 0.7333333333333333,
+      "macro_precision": 0.7509689922480621,
+      "macro_recall": 0.7333333333333334,
+      "macro_f1": 0.7357102433503112,
+      "per_class": {
+        "Healthy": {
+          "precision": 0.625,
+          "recall": 0.8,
+          "f1": 0.7017543859649122,
+          "support": 50
+        },
+        "Powdery": {
+          "precision": 0.8372093023255814,
+          "recall": 0.72,
+          "f1": 0.7741935483870969,
+          "support": 50
+        },
+        "Rust": {
+          "precision": 0.7906976744186046,
+          "recall": 0.68,
+          "f1": 0.7311827956989247,
+          "support": 50
+        }
+      },
+      "confusion_matrix": [
+        [
+          40,
+          5,
+          5
+        ],
+        [
+          10,
+          36,
+          4
+        ],
+        [
+          14,
+          2,
+          34
+        ]
+      ]
+    }
+  }
+}
